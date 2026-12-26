@@ -36,10 +36,11 @@
   (#eq? @comment.note "note"))
 
 
+(item_number) @number
+
 ((code_block) @markup.raw.block
   (#set! priority 90))
 
 (code_block
   (language_delimiter) @markup.raw.block
   (#set! conceal ""))
-

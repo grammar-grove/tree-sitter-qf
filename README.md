@@ -1,82 +1,40 @@
 # tree-sitter-qf
 
-[![Create release][release]](https://github.com/OXY2DEV/tree-sitter-qf/actions/workflows/release.yml)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
+[![CI](https://github.com/grammar-grove/tree-sitter-qf/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-qf/actions/workflows/ci.yml)
 
-![Syntax highlighting](https://github.com/user-attachments/assets/1c872df9-0ceb-465f-87bb-bd9ebc148233)
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Vim's quickfix list, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-[Tree-sitter](https://github.com/tree-sitter/tree-sitter) grammar for Vim's quickfix list.
+## Origin
 
-[release]: https://github.com/OXY2DEV/tree-sitter-qf/actions/workflows/release.yml/badge.svg
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
+Forked from [OXY2DEV/tree-sitter-qf](https://github.com/OXY2DEV/tree-sitter-qf). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## 📥 Installation
+## Use
 
-### 💡 nvim-treesitter
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-Put this in your `nvim-treesitter` config,
+## Known limitations
 
-```lua
-local parser_configs = require("nvim-treesitter.parsers").get_parser_configs();
+- A line without the two `|` separators (text that is not in the quickfix format) is an error.
 
-parser_configs.qf = {
-    install_info = {
-        url = "https://github.com/OXY2DEV/tree-sitter-qf",
-        files = { "src/parser.c" },
-        branch = "main",
-    },
-}
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-Now, quit & open Neovim and run this command,
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-```vim
-:TSInstall qf
-```
+## License
 
-### 💡 manual
-
-1. Install the `tree-sitter` CLI tool.
-
-2. Clone the repository in your machine and `cd` into it.
-
-3. Run `tree-sitter build`(if it tells you to install dependencies then you should install them and retry).
-
-4. Copy the `qf.so` file to `~/.config/nvim/parser/`.
-
-## 💥 Query files(syntax highlighting & injections)
-
-Copy everything inside `queries/` to `~/.config/nvim/queries/qf/` in your machine.
-
-Syntax highlighting is guessed from the `file name`(see `@injection.filename`).
-
-------
-
-But, You can also specify the language for an item by adding `>!language_name!<`(replace `language_name` with the actual language) before the item text.
-
->[!NOTE]
-> This is disabled by default! You will need to activate it!
->
-> You can activate it by creating a file `~/.config/queries/qf/injection.scm` with the following content,
->
-> ```query
-> ;;extends
-> 
-> (code_block
->   (language_delimiter) @injection.language
->   (content) @injection.content
->   (#offset! @injection.language 0 2 0 -2))
-> 
-> ```
-
-```txt
- filename.txt | 10 col 5 | >!language_name!< Some text
-```
-
-You can use `quickfixtextfunc` to add the this to the quickfix item text. You can see an example setup [here](https://github.com/OXY2DEV/nvim/blob/fc1788c3edc588b092769c40537f3ffe81506327/lua/scripts/quickfix.lua#L94-L297).
-
->[!TIP]
-> Neovim plugin(s) can leverage this to add syntax highlighting & decorations without modifying the quickfix buffer in any way!
-
+[MIT](LICENSE), with the upstream authors' copyright retained.

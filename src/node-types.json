@@ -98,6 +98,10 @@
           "named": true
         },
         {
+          "type": "item_number",
+          "named": true
+        },
+        {
           "type": "item_type",
           "named": true
         },
@@ -149,6 +153,10 @@
   },
   {
     "type": "from",
+    "named": true
+  },
+  {
+    "type": "item_number",
     "named": true
   },
   {

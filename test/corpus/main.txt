@@ -102,3 +102,42 @@ example.lua       |5| >!lua!< local R = 5;
     (code_block
       (language_delimiter)
       (content))))
+
+==============================================================================
+Output lines without a file or line
+==============================================================================
+|| make: *** [all] Error 1
+||
+------------------------------------------------------------------------------
+
+(quickfix_list
+  (quickfix_item
+    (code_block
+      (content)))
+  (quickfix_item
+    (code_block
+      (content))))
+
+==============================================================================
+Quickfix item with an error number
+==============================================================================
+main.c|10 col 5 error 2065| 'x' undeclared
+main.c|| no line number
+------------------------------------------------------------------------------
+
+(quickfix_list
+  (quickfix_item
+    (filename)
+    (range
+      (row
+        (value))
+      (col
+        (value))
+      (item_type)
+      (item_number))
+    (code_block
+      (content)))
+  (quickfix_item
+    (filename)
+    (code_block
+      (content))))
